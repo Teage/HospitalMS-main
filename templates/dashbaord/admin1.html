@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: #1f2937;
+            color: #fff;
+        }
+        .navbar .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .navbar .nav-links {
+            display: flex;
+            gap: 18px;
+        }
+        .navbar .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .navbar .nav-links a:hover {
+            color: #fff;
+        }
+        .page-title {
+            padding: 32px 24px 12px;
+        }
+        .page-title h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .page-title p {
+            margin: 8px 0 0;
+            color: #6b7280;
+            max-width: 680px;
+        }
+        .card-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 24px;
+        }
+        .card {
+            position: relative;
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+        }
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            color: #fff;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            margin: 0 0 10px;
+            font-weight: 700;
+        }
+        .card-desc {
+            margin: 0;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        .card.patient .card-icon { background: #2563eb; }
+        .card.doctor .card-icon { background: #10b981; }
+        .card.users .card-icon { background: #f97316; }
+        .card.reports .card-icon { background: #8b5cf6; }
+        .card.settings .card-icon { background: #ef4444; }
+        .footer {
+            padding: 20px 24px;
+            color: #6b7280;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">HospitalMS Admin</div>
+        <nav class="nav-links">
+            <a href="#patients">Patients</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#users">Users</a>
+            <a href="#reports">Reports</a>
+            <a href="#settings">Settings</a>
+        </nav>
+    </header>
+    <main>
+        <section class="page-title">
+            <h1>Admin Dashboard</h1>
+            <p>Manage hospital operations quickly from one place. Use the cards below to view patients, doctors, user accounts, reports, and settings.</p>
+        </section>
+        <section class="card-row">
+            <a class="card patient" href="/patients" id="patients">
+                <div class="card-icon">👤</div>
+                <h2 class="card-title">View Patients</h2>
+                <p class="card-desc">Open the patient management screen to review medical records, appointments, and patient details.</p>
+            </a>
+            <a class="card doctor" href="/doctors" id="doctors">
+                <div class="card-icon">🩺</div>
+                <h2 class="card-title">View Doctors</h2>
+                <p class="card-desc">Browse doctor profiles, specialties, schedules, and assign new consultations.</p>
+            </a>
+            <a class="card users" href="/users" id="users">
+                <div class="card-icon">👥</div>
+                <h2 class="card-title">View Users</h2>
+                <p class="card-desc">Manage staff and admin users, update permissions, and monitor access controls.</p>
+            </a>
+            <a class="card reports" href="/reports" id="reports">
+                <div class="card-icon">📊</div>
+                <h2 class="card-title">View Reports</h2>
+                <p class="card-desc">Access hospital reports, statistics, and performance summaries for informed decisions.</p>
+            </a>
+            <a class="card settings" href="/settings" id="settings">
+                <div class="card-icon">⚙️</div>
+                <h2 class="card-title">Settings</h2>
+                <p class="card-desc">Adjust system settings, preferences, and configuration options for the dashboard.</p>
+            </a>
+        </section>
+    </main>
+    <footer class="footer">HospitalMS Dashboard • Quick access to core admin areas</footer>
+</body>
+</html>

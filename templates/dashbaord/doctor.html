@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctor.css') }}">
+</head>
+<body>
+    <script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <h2>Doctor Portal</h2>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('dashboard')" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('patients')" class="nav-link">Patients List</a></li>
+                <li><a href="#" onclick="showSection('appointments')" class="nav-link">Appointments</a></li>
+                <li><a href="#" onclick="showSection('medical-record')" class="nav-link">Medical Records</a></li>
+                <li><a href="#" onclick="showSection('prescriptions')" class="nav-link">Prescriptions</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>Doctor Dashboard</h1>
+                    <p>Welcome, Dr. {{username}}</span></p>
+                </div>
+                <a  href="{{ url_for("auth.logout")}}" class="logout-btn">Logout</a>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h4>Total Patients</h4>
+                        <div class="stat-value">24</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Appointments Today</h4>
+                        <div class="stat-value">5</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Pending Prescriptions</h4>
+                        <div class="stat-value">8</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>New Medical Records</h4>
+                        <div class="stat-value">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients List Section -->
+            <div id="patients" class="content-section">
+                <div class="card">
+                    <h3>Patient List</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Contact</th>
+                                    <th>Last Visit</th>
+                                    <th>Gender</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patients-table-body">
+                                <!-- Jinja template loop begins -->
+                                {% for patient in patients %}
+                                <tr>
+                                    <td>{{ patient.patient_number }}</td>
+                                    <td>{{ patient.fname }} {{ patient.lname }}</td>
+                                    <td>{{ patient.age }}</td>
+                                    <td>{{ patient.phone }}</td>
+                                    <td>{{ patient.registered_at }}</td>
+                                    <td>{{ patient.gender }}</td>
+                                    <td>
+                                        <button class="btn-edit" onclick="editPatient('{{ patient.patient_number }}')">Edit</button>
+                                        <a href="{{ url_for('patients.delete_patient', id=patient.id) }}" class="btn-delete">Delete</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="content-section">
+                <div class="card">
+                    <h3>Appointments Schedule</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Appointment ID</th>
+                                    <th>Patient Name</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointments-table-body">
+                                <tr>
+                                    <td>AP001</td>
+                                    <td>Ahmed Hassan</td>
+                                    <td>2024-01-20</td>
+                                    <td>10:00 AM</td>
+                                    <td><span style="background-color: #d4edda; padding: 5px 10px; border-radius: 3px; color: #155724;">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-edit" onclick="editAppointment('AP001')">Edit</button>
+                                        <button class="btn-delete" onclick="deleteAppointment('AP001')">Cancel</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>AP002</td>
+                                    <td>Fatima Ali</td>
+                                    <td>2024-01-20</td>
+                                    <td>02:00 PM</td>
+                                    <td><span style="background-color: #fff3cd; padding: 5px 10px; border-radius: 3px; color: #856404;">Pending</span></td>
+                                    <td>
+                                        <button class="btn-edit" onclick="editAppointment('AP002')">Edit</button>
+                                        <button class="btn-delete" onclick="deleteAppointment('AP002')">Cancel</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Records Section -->
+            <div id="medical-record" class="content-section">
+                <div class="card">
+                    <h3>Enter Patient Medical Record</h3>
+                    <div id="success-msg" class="success-message"></div>
+                    <div id="error-msg" class="error-message"></div>
+                    
+                    <form method="POST" action="{{ url_for('medicalrecord.add_medical_record') }}">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <select name="patient_id">
+                                    {% for patient in patients %}
+                                        <option value="{{ patient.id }}">
+                                            {{ patient.patient_number }} - {{ patient.fname }} {{ patient.lname }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="visit-date">Visit Date</label>
+                                <input type="date" id="visit_date" name="visit_date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="blood-pressure">Blood Pressure</label>
+                                <input type="text" id="blood_pressure" name="blood_pressure" placeholder="e.g., 120/80" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="temperature">Temperature (°C)</label>
+                                <input type="number" id="temperature" name="temperature" step="0.1" placeholder="e.g., 37.5" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="heart-rate">Heart Rate (bpm)</label>
+                                <input type="number" id="heart_rate" name="heart_rate" placeholder="e.g., 72" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" name="weight" step="0.1" placeholder="e.g., 75.5" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="symptoms">Symptoms</label>
+                            <textarea id="symptoms" name="symptoms" placeholder="Describe patient symptoms" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diagnosis">Diagnosis</label>
+                            <textarea id="diagnosis" name="diagnosis" placeholder="Enter diagnosis" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="treatment_plan">Treatment Plan</label>
+                            <textarea id="treatment_plan" name="treatment_plan" placeholder="Describe treatment plan" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medical_notes">Medical Notes</label>
+                            <textarea id="medical_notes" name="medical_notes" placeholder="Additional medical notes"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Medical Record</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <h3>Medical Records History</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Visit Date</th>
+                                    <th>Diagnosis</th>
+                                    <th>Blood Pressure</th>
+                                    <th>Temperature</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medical-records-table">
+                                <tr>
+                                    <td>{{ patient_id }}</td>
+                                    <td>{{ visit_date }}</td>
+                                    <td>{{ diagnosis }}</td>
+                                    <td>{{ blood_pressure }}</td>
+                                    <td>{{ temperature }}°C</td>
+                                    <td>
+                                        <button class="btn-edit" onclick="viewRecord('P001')">View</button>
+                                        <button class="btn-delete" onclick="deleteRecord('P001')">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prescriptions Section -->
+            <div id="prescriptions" class="content-section">
+                <div class="card">
+                    <h3>Create Prescription</h3>
+                    <div id="rx-success-msg" class="success-message"></div>
+                    <div id="rx-error-msg" class="error-message"></div>
+                    
+                    <form id="prescription-form" onsubmit="savePrescription(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="rx-patient-id">Patient ID</label>
+                                <input type="text" id="rx-patient-id" placeholder="Enter Patient ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="rx-date">Prescription Date</label>
+                                <input type="date" id="rx-date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medication-name">Medication Name</label>
+                            <input type="text" id="medication-name" placeholder="e.g., Amoxicillin" required>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="dosage">Dosage</label>
+                                <input type="text" id="dosage" placeholder="e.g., 500 mg" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="frequency">Frequency</label>
+                                <select id="frequency" required>
+                                    <option value="">Select Frequency</option>
+                                    <option value="Once daily">Once daily</option>
+                                    <option value="Twice daily">Twice daily</option>
+                                    <option value="Three times daily">Three times daily</option>
+                                    <option value="Every 4 hours">Every 4 hours</option>
+                                    <option value="Every 6 hours">Every 6 hours</option>
+                                    <option value="Every 8 hours">Every 8 hours</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="duration">Duration (days)</label>
+                                <input type="number" id="duration" placeholder="e.g., 7" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="instructions">Instructions</label>
+                            <textarea id="instructions" placeholder="e.g., Take with water after meals"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Prescription</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <h3>Prescriptions History</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rx ID</th>
+                                    <th>Patient ID</th>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prescriptions-table">
+                                <tr>
+                                    <td>RX001</td>
+                                    <td>P001</td>
+                                    <td>Lisinopril</td>
+                                    <td>10 mg</td>
+                                    <td>Once daily</td>
+                                    <td>2024-01-10</td>
+                                    <td>
+                                        <button class="btn-edit" onclick="editPrescription('RX001')">Edit</button>
+                                        <button class="btn-delete" onclick="deletePrescription('RX001')">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

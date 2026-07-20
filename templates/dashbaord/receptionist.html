@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Dashboard - Hospital Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/receptionist.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Hospital Management System</h2>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#patients">Patient Registration</a></li>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#records">Patient Records</a></li>
+                <li><a href="#referrals">Referrals</a></li>
+                <li><a href="#reports">Reports</a></li>
+                <li><a href="#settings">Settings</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>Receptionist Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span>Welcome, {{username}}</span>
+                    <a  href="{{ url_for("auth.logout")}}" class="btn">Logout</a>
+                </div>
+            </div>
+            
+            <!-- Dashboard Stats -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"> Patients Today</div>
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">New & Returning</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Appointments</div>
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Scheduled Today</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Pending</div>
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Check-ins Pending</div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card" style="margin-bottom: 30px;">
+                <div class="card-header">Quick Actions</div>
+                <button class="btn">New Patient Registration</button>
+                <button class="btn">Schedule Appointment</button>
+                <button class="btn">Check Patient In</button>
+                <button class="btn">View Patient Records</button>
+            </div>
+            
+            <!-- Patient Registration Form -->
+            <div class="card" style="margin-bottom: 30px;">
+                <div class="card-header">Register New Patient</div>
+                <form method="post" action="{{ url_for('patients.register_patient') }}">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" id="fname" name="fname" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" id="lname" name="lname" placeholder="Enter last name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option>Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Address *</label>
+                            <input type="text" id="address" name="address" placeholder="Enter address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Insurance ID</label>
+                            <input type="text" id="insurance_number" name="insurance_number" placeholder="Enter insurance ID">
+                        </div>
+                        <div class="form-group">
+                            <label>Emergency Contact</label>
+                            <input type="tel" id="emergency_contact" name="emergency_contact" placeholder="Enter emergency contact number">
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Group</label>
+                            <select id="blood_group" name="blood_group">
+                                <option>Select blood group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Register Patient</button>
+                </form>
+            </div>
+            
+            <!-- Today's Appointments -->
+            <div class="card">
+                <div class="card-header">Today's Appointments</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Patient Name</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>09:30 AM</td>
+                            <td>John Smith</td>
+                            <td>Dr. Sarah Wilson</td>
+                            <td>General Practice</td>
+                            <td><span class="status-badge status-active">Confirmed</span></td>
+                            <td><button class="btn" style="padding: 5px 10px; font-size: 12px;">Check In</button></td>
+                        </tr>
+                        <tr>
+                            <td>10:00 AM</td>
+                            <td>Maria Garcia</td>
+                            <td>Dr. Ahmed Khan</td>
+                            <td>Cardiology</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td><button class="btn" style="padding: 5px 10px; font-size: 12px;">Check In</button></td>
+                        </tr>
+                        <tr>
+                            <td>11:15 AM</td>
+                            <td>David Lee</td>
+                            <td>Dr. Emily Chen</td>
+                            <td>Orthopedics</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

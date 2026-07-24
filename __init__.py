@@ -5,7 +5,8 @@ from models.user import User
 from dashboard.routes import dashboard
 from patients.routes import patients
 from medicalrecord.routes import medicalrecord
-
+from doctors.routes import doctorrecord
+from prescription.routes import prescription
 
 def create_app():
     app = Flask(__name__)
@@ -28,6 +29,9 @@ def create_app():
     app.register_blueprint(dashboard)
 
     app.register_blueprint(medicalrecord)
+
+    app.register_blueprint(doctorrecord)
+    app.register_blueprint(prescription)
 
     @login_manager.user_loader
     def load_user(user_id):

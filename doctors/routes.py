@@ -3,13 +3,11 @@ from flask import Blueprint, redirect, render_template, request, url_for
 from doctors.services import doctorService
 
 
-doctorrecord = Blueprint('doctorrecord', __name__)
+doctorrecord = Blueprint('doctorrecord', __name__,template_folder='templates') #create blueprint
 
 @doctorrecord.route('/register_doctor', methods=['GET', 'POST'])
 def save_doctor():
     if request.method == 'POST':
-
-
         data = {
             'firstname': request.form['firstname'],
             'lastname': request.form['lastname'],
@@ -18,7 +16,7 @@ def save_doctor():
             'phone':request.form['phone'],
             'address': request.form['address'],
             'specialization': request.form['specialization'],
-            'licenseNumber': request.form['licenseNumber'],
+            'license_number': request.form['license_number'],
         }
         
         # data = {
@@ -32,6 +30,6 @@ def save_doctor():
         #     'licenseNumber': 'licenseNumber'
         # }
 
-        data = doctorService(data)
-        redirect(url_for('dashboard.admin'))
-    return render_template('doctors/addDoctor.html', data=data)
+        doctorService(data)
+        return  redirect(url_for('dashboard.admin'))
+    return render_template('addDoctor.html')

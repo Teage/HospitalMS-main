@@ -1,20 +1,28 @@
 from flask import Blueprint, render_template
 from flask_login import login_required
 
+from medicalrecord.services import get_all_medical_record_service
+from models.user import User
+from models.medicalrecord import Medicalrecord
 from patients.services import get_all_patients_service
+from prescription.services import get_all_prescription_record
 
 dashboard = Blueprint('dashboard', __name__)
 
 @dashboard.route('/admin')
 @login_required
 def admin():
-    return render_template('dashbaord/admin2.html')
+    users = User.query.all()
+    patients = get_all_patients_service()
+    return render_template('dashbaord/admin2.html', users=users,patients=patients)
 
 @dashboard.route('/doctor')
 @login_required
 def doctor():
-    patients = get_all_patients_service()  # Fetch all patients from the database
-    return render_template('dashbaord/doctor.html', patients=patients)
+    patients = get_all_patients_service() # Fetch all patients from the database
+    medicalrecords = get_all_medical_record_service()
+    prescriptions = get_all_prescription_record()
+    return render_template('dashbaord/doctor.html', patients=patients, medicalrecords=medicalrecords,prescriptions=prescriptions)
 
 @dashboard.route('/receptionist')
 @login_required

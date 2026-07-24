@@ -36,7 +36,8 @@
         <main class="main-content">
             <!-- Dashboard Section -->
             <section id="dashboard" class="content-section">
-                <h2 class="section-title">Dashboard Overview</h2>
+                <h2 class="section-title">Dashboard Admin!</h2>
+                <!-- <h3 class="section-subtitle">Welcome, {{users.username}}</h3> -->
                 
                 <div class="stats-container">
                     <div class="stat-card patients">
@@ -74,34 +75,22 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Activity</th>
+                                <th>Role</th>
                                 <th>User</th>
                                 <th>Date</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
                         <tbody>
+                            {% for user in users %}
                             <tr>
-                                <td>#001</td>
-                                <td>Patient Registered</td>
-                                <td>Dr. John Smith</td>
-                                <td>2024-01-15</td>
+                                <td>{{user.id}}</td>
+                                <td>{{user.role}}</td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.created_at}}</td>
                                 <td><span style="background-color: #d4edda; padding: 0.25rem 0.75rem; border-radius: 4px; color: #155724;">Completed</span></td>
                             </tr>
-                            <tr>
-                                <td>#002</td>
-                                <td>Appointment Scheduled</td>
-                                <td>Admin User</td>
-                                <td>2024-01-15</td>
-                                <td><span style="background-color: #cfe2ff; padding: 0.25rem 0.75rem; border-radius: 4px; color: #084298;">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>#003</td>
-                                <td>Staff Added</td>
-                                <td>HR Manager</td>
-                                <td>2024-01-14</td>
-                                <td><span style="background-color: #d4edda; padding: 0.25rem 0.75rem; border-radius: 4px; color: #155724;">Completed</span></td>
-                            </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>

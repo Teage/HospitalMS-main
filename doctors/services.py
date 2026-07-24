@@ -1,5 +1,5 @@
 from extensions import db
-from models import Doctor
+from models.doctor import Doctor
 
 def doctorService(data):
      doctor = Doctor(**data)
@@ -8,7 +8,7 @@ def doctorService(data):
 
      db.session.flush()
 
-     doctor.patient_number = f"DOC-{doctor.id:06d}"
+     doctor.doctor_number = f"DOC-{doctor.id:06d}"
 
      db.session.commit()
      return doctor

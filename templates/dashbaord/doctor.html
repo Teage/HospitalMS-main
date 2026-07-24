@@ -64,7 +64,7 @@
                                 <tr>
                                     <th>Patient ID</th>
                                     <th>Name</th>
-                                    <th>Age</th>
+                                    <th>DOB</th>
                                     <th>Contact</th>
                                     <th>Last Visit</th>
                                     <th>Gender</th>
@@ -77,13 +77,13 @@
                                 <tr>
                                     <td>{{ patient.patient_number }}</td>
                                     <td>{{ patient.fname }} {{ patient.lname }}</td>
-                                    <td>{{ patient.age }}</td>
+                                    <td>{{ patient.dob }}</td>
                                     <td>{{ patient.phone }}</td>
                                     <td>{{ patient.registered_at }}</td>
                                     <td>{{ patient.gender }}</td>
                                     <td>
-                                        <button class="btn-edit" onclick="editPatient('{{ patient.patient_number }}')">Edit</button>
-                                        <a href="{{ url_for('patients.delete_patient', id=patient.id) }}" class="btn-delete">Delete</a>
+                                        <button class="btn-edit" onclick="editPatient('{{ patient.patient_number }}')">View</button>
+                                        <!-- <a href="{{ url_for('patients.delete_patient', id=patient.id) }}" class="btn-delete">Delete</a> -->
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -147,14 +147,14 @@
                     
                     <form method="POST" action="{{ url_for('medicalrecord.add_medical_record') }}">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                            <div class="form-group">
-                                <select name="patient_id">
-                                    {% for patient in patients %}
-                                        <option value="{{ patient.id }}">
-                                            {{ patient.patient_number }} - {{ patient.fname }} {{ patient.lname }}
-                                        </option>
-                                    {% endfor %}
-                                </select>
+                           <div class="form-group">
+                                <label for="patient_id">Patient ID</label>
+                                <input type="text" id="patient_id" name="patient_id" required>
+                            </div>
+
+                             <div class="form-group">
+                                <label for="doctor_id">Doctor ID</label>
+                                <input type="text" id="doctor_id" name="doctor_id" required>
                             </div>
                             
                             <div class="form-group">
@@ -223,17 +223,19 @@
                                 </tr>
                             </thead>
                             <tbody id="medical-records-table">
+                                {% for medicalrecord in medicalrecords %}
                                 <tr>
-                                    <td>{{ patient_id }}</td>
-                                    <td>{{ visit_date }}</td>
-                                    <td>{{ diagnosis }}</td>
-                                    <td>{{ blood_pressure }}</td>
-                                    <td>{{ temperature }}°C</td>
+                                    <td>{{ medicalrecord.patient_id }}</td>
+                                    <td>{{ medicalrecord.visit_date }}</td>
+                                    <td>{{ medicalrecord.diagnosis }}</td>
+                                    <td>{{ medicalrecord.blood_Pressure }}</td>
+                                    <td>{{ medicalrecord.temperature }}°C</td>
                                     <td>
                                         <button class="btn-edit" onclick="viewRecord('P001')">View</button>
                                         <button class="btn-delete" onclick="deleteRecord('P001')">Delete</button>
                                     </td>
                                 </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>
@@ -247,33 +249,38 @@
                     <div id="rx-success-msg" class="success-message"></div>
                     <div id="rx-error-msg" class="error-message"></div>
                     
-                    <form id="prescription-form" onsubmit="savePrescription(event)">
+                    <form id="prescription-form" method="POST" action="{{ url_for('prescription.save_prescription') }}">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                             <div class="form-group">
-                                <label for="rx-patient-id">Patient ID</label>
-                                <input type="text" id="rx-patient-id" placeholder="Enter Patient ID" required>
+                                <label for="patient_id">Patient ID</label>
+                                <input type="text" id="patient_id" name="patient_id" placeholder="Enter Patient ID" required>
+                            </div>
+
+                             <div class="form-group">
+                                <label for="doctor_id">Doctor ID</label>
+                                <input type="text" id="doctor_id" name="doctor_id" placeholder="Enter your doctor ID" required>
                             </div>
                             
                             <div class="form-group">
-                                <label for="rx-date">Prescription Date</label>
-                                <input type="date" id="rx-date" required>
+                                <label for="prescription_date">Prescription Date</label>
+                                <input type="date" id="prescription_date" name="prescription_date" required>
                             </div>
                         </div>
                         
                         <div class="form-group">
                             <label for="medication-name">Medication Name</label>
-                            <input type="text" id="medication-name" placeholder="e.g., Amoxicillin" required>
+                            <input type="text" id="medicine_name" name="medicine_name" placeholder="e.g., Amoxicillin" required>
                         </div>
                         
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
                             <div class="form-group">
                                 <label for="dosage">Dosage</label>
-                                <input type="text" id="dosage" placeholder="e.g., 500 mg" required>
+                                <input type="text" id="dosage" name="dosage" placeholder="e.g., 500 mg" required>
                             </div>
                             
                             <div class="form-group">
                                 <label for="frequency">Frequency</label>
-                                <select id="frequency" required>
+                                <select id="frequency" name="frequency" required>
                                     <option value="">Select Frequency</option>
                                     <option value="Once daily">Once daily</option>
                                     <option value="Twice daily">Twice daily</option>
@@ -286,13 +293,14 @@
                             
                             <div class="form-group">
                                 <label for="duration">Duration (days)</label>
-                                <input type="number" id="duration" placeholder="e.g., 7" required>
+                                <input type="number" id="duration" name="duration" placeholder="e.g., 7" required>
                             </div>
+
                         </div>
                         
                         <div class="form-group">
                             <label for="instructions">Instructions</label>
-                            <textarea id="instructions" placeholder="e.g., Take with water after meals"></textarea>
+                            <textarea id="instructions" name="instructions" placeholder="e.g., Take with water after meals"></textarea>
                         </div>
                         
                         <button type="submit" class="btn btn-primary">Save Prescription</button>
@@ -308,7 +316,7 @@
                                 <tr>
                                     <th>Rx ID</th>
                                     <th>Patient ID</th>
-                                    <th>Medication</th>
+                                    <th>Medicine Name</th>
                                     <th>Dosage</th>
                                     <th>Frequency</th>
                                     <th>Date</th>
@@ -316,18 +324,20 @@
                                 </tr>
                             </thead>
                             <tbody id="prescriptions-table">
+                                {% for prescription in prescriptions%}
                                 <tr>
-                                    <td>RX001</td>
-                                    <td>P001</td>
-                                    <td>Lisinopril</td>
-                                    <td>10 mg</td>
-                                    <td>Once daily</td>
-                                    <td>2024-01-10</td>
+                                    <td>{{prescription.id}}</td>
+                                    <td>{{prescription.patient_id}}</td>
+                                    <td>{{prescription.medicine_name}}</td>
+                                    <td>{{prescription.dosage}}</td>
+                                    <td>{{prescription.frequency}}</td>
+                                    <td>{{prescription.prescription_date}}</td>
                                     <td>
                                         <button class="btn-edit" onclick="editPrescription('RX001')">Edit</button>
                                         <button class="btn-delete" onclick="deletePrescription('RX001')">Delete</button>
                                     </td>
                                 </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>

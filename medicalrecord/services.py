@@ -8,3 +8,8 @@ def save_medical_record(data):
     
     db.session.commit()
     return medical_record
+
+def get_all_medical_record_service():
+    medicalrecord = Medicalrecord.query.all()
+
+    return medicalrecord # The calling code are the following:

@@ -13,9 +13,9 @@ from medicalrecord.services import  save_medical_record
 def add_medical_record():
  if request.method == 'POST':
     data = {
-        # 'patient_id': Patient.id,
-        # 'doctor_id': current_user.id,
-        'patient_number': Patient.patient_number,
+        'patient_id': request.form['patient_id'],
+        'doctor_id': request.form['doctor_id'], #
+        # 'patient_number': Patient.patient_number,
         # 'medical_record_date': request.json['medical_record_date'],
         'blood_Pressure': request.form['blood_pressure'],
         'heart_rate': request.form['heart_rate'],
@@ -31,10 +31,10 @@ def add_medical_record():
 
     save_medical_record(data)
     
-    patient_number = Patient.query.filter_by(patient_number=request.form["patient_number"]).first()
+    # patient_number = Patient.query.filter_by(patient_number=request.form["patient_number"]).first()
 
-    if not patient_number:
-        flash("Patient number not found.", "error")
-        flash("Medical Record added successfully!", "success")
+    # if not patient_number:
+    #     flash("Patient number not found.", "error")
+    flash("Medical Record added successfully!", "success")
     return redirect(url_for("dashboard.doctor"))
  return redirect(url_for("dashboard.doctor"))

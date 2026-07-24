@@ -4,10 +4,10 @@ from models.doctor import Doctor
 class Medicalrecord(db.Model):
     __tablename__ = "medicalrecords"
     id = db.Column(db.Integer, primary_key=True)
-    # patient_id = db.Column(db.Integer, db.ForeignKey('patients.id'), nullable=False)
-    patient_number = db.Column(db.String(50), nullable=False)
-    # doctor_id = db.Column(db.Integer, db.ForeignKey('doctors.id'), nullable=False)
-    medical_record_date = db.Column(db.Date, nullable=False)
+    patient_id = db.Column(db.Integer, db.ForeignKey('patients.id'), nullable=False)
+    # patient_number = db.Column(db.String(50), nullable=False)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors.id'), nullable=False)
+    # medical_record_date = db.Column(db.Date, nullable=False)
     blood_Pressure = db.Column(db.String(255), nullable=False)
     heart_rate = db.Column(db.String(255), nullable=False)
     temperature = db.Column(db.String(255), nullable=False)

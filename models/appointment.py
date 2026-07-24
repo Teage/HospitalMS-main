@@ -7,6 +7,7 @@ class Appointment(db.Model):
     appointment_date = db.Column(db.Date, nullable=False)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())
+    
 
     def __init__(self, patient_id, doctor_id, appointment_date):
         self.patient_id = patient_id

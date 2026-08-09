@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template
 from flask_login import login_required
 
+from doctors.services import get_all_doctors_service
 from medicalrecord.services import get_all_medical_record_service
 from models.user import User
 from models.medicalrecord import Medicalrecord
@@ -14,7 +15,8 @@ dashboard = Blueprint('dashboard', __name__)
 def admin():
     users = User.query.all()
     patients = get_all_patients_service()
-    return render_template('dashbaord/admin2.html', users=users,patients=patients)
+    doctors = get_all_doctors_service()
+    return render_template('dashbaord/admin2.html', users=users,patients=patients,doctors=doctors)
 
 @dashboard.route('/doctor')
 @login_required

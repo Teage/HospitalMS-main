@@ -2,11 +2,9 @@ import sqlite3
 
 from flask_login import login_required, login_user
 from extensions import db
-from models import user
-from models.user import User
-from flask import Flask, redirect, render_template, request, url_for
-from auth.routes import auth
+from flask import  redirect,  url_for
 from __init__ import create_app
+from models.appointment import Appointment
 
 
 app = create_app()
@@ -43,6 +41,7 @@ def reg_users():
 # def register_user():
 #     return redirect(url_for('auth.register_users')) 
 
+print(Appointment.__table__.columns.keys())
 
 if __name__ == '__main__':
     app.run(debug=True)

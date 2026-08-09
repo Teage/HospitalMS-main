@@ -1,6 +1,7 @@
 from flask import Flask, app
 from extensions import db, login_manager, bcrypt
 from auth.routes import auth
+from appointments.routes import appointments
 from models.user import User
 from dashboard.routes import dashboard
 from patients.routes import patients
@@ -24,7 +25,7 @@ def create_app():
     # Register blueprints for authentication 
     app.register_blueprint(auth)
 
-    app.register_blueprint(patients)
+    app.register_blueprint(patients, url_prefix='/patients')
     #Register blueprints for other modules (e.g., dashboard, admin, etc.) if needed
     app.register_blueprint(dashboard)
 
@@ -32,6 +33,7 @@ def create_app():
 
     app.register_blueprint(doctorrecord)
     app.register_blueprint(prescription)
+    app.register_blueprint(appointments)
 
     @login_manager.user_loader
     def load_user(user_id):

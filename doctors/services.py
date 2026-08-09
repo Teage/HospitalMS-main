@@ -12,3 +12,7 @@ def doctorService(data):
 
      db.session.commit()
      return doctor
+
+def get_all_doctors_service():
+    doctors = Doctor.query.all()
+    return doctors

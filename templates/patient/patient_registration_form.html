@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Registration Form</title>
+    <link rel="stylesheet" href="../css/formgroup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Patient Registration</h1>
+      <p class="subtitle">
+        Please complete the form below so we can process your registration and
+        provide the best possible care.
+      </p>
+
+      <form id="registrationForm" novalidate>
+        <div class="grid two-column">
+          <div class="field-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Jane"
+              required
+            />
+            <span class="error" id="firstNameError"></span>
+          </div>
+          <div class="field-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Doe"
+              required
+            />
+            <span class="error" id="lastNameError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required />
+            <span class="error" id="dobError"></span>
+          </div>
+          <div class="field-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Choose one</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+            <span class="error" id="genderError"></span>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="jane.doe@example.com"
+              required
+            />
+            <span class="error" id="emailError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="(123) 456-7890"
+              required
+            />
+            <span class="error" id="phoneError"></span>
+          </div>
+          <div class="field-group">
+            <label for="insurance">Insurance Provider</label>
+            <input
+              type="text"
+              id="insurance"
+              name="insurance"
+              placeholder="HealthCare Plus"
+            />
+            <span class="error" id="insuranceError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="policyNumber">Policy Number</label>
+            <input
+              type="text"
+              id="policyNumber"
+              name="policyNumber"
+              placeholder="ABC1234567"
+            />
+            <span class="error" id="policyNumberError"></span>
+          </div>
+          <div class="field-group">
+            <label for="emergencyContact">Emergency Contact</label>
+            <input
+              type="text"
+              id="emergencyContact"
+              name="emergencyContact"
+              placeholder="John Smith"
+            />
+            <span class="error" id="emergencyContactError"></span>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="address">Address</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              placeholder="123 Main St, Apt 4B"
+              required
+            />
+            <span class="error" id="addressError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="city">City</label>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="Springfield"
+              required
+            />
+            <span class="error" id="cityError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="state">State</label>
+            <input
+              type="text"
+              id="state"
+              name="state"
+              placeholder="State"
+              required
+            />
+            <span class="error" id="stateError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="zip">Postal Code</label>
+            <input
+              type="text"
+              id="zip"
+              name="zip"
+              placeholder="12345"
+              required
+            />
+            <span class="error" id="zipError"></span>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="symptoms">Current Symptoms or Concerns</label>
+            <textarea
+              id="symptoms"
+              name="symptoms"
+              placeholder="Describe any symptoms or reasons for your visit..."
+            ></textarea>
+          </div>
+
+          <div class="field-group full-width">
+            <label class="checkbox-label">
+              <input type="checkbox" id="consent" name="consent" required />
+              I confirm the information is accurate and I consent to receive
+              care.
+            </label>
+            <span class="error" id="consentError"></span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="reset">Reset</button>
+          <button type="submit">Submit Registration</button>
+        </div>
+      </form>
+
+      <section class="summary" id="summaryCard">
+        <h2>Registration Submitted</h2>
+        <p id="summaryText"></p>
+      </section>
+    </div>
+
+    <script>
+      const form = document.getElementById("registrationForm");
+      const summaryCard = document.getElementById("summaryCard");
+      const summaryText = document.getElementById("summaryText");
+
+      const fields = [
+        { id: "firstName", label: "First name" },
+        { id: "lastName", label: "Last name" },
+        { id: "dob", label: "Date of birth" },
+        { id: "gender", label: "Gender" },
+        { id: "email", label: "Email address" },
+        { id: "phone", label: "Phone number" },
+        { id: "address", label: "Address" },
+        { id: "city", label: "City" },
+        { id: "state", label: "State" },
+        { id: "zip", label: "Postal code" },
+        { id: "consent", label: "Consent" },
+      ];
+
+      function setError(id, message) {
+        document.getElementById(id + "Error").textContent = message;
+      }
+
+      function clearErrors() {
+        fields.forEach((field) => setError(field.id, ""));
+        setError("insurance", "");
+        setError("policyNumber", "");
+        setError("emergencyContact", "");
+      }
+
+      function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function validatePhone(value) {
+        return /^\+?\d[\d\s().-]{7,}$/.test(value);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearErrors();
+        let valid = true;
+
+        const firstName = form.firstName.value.trim();
+        const lastName = form.lastName.value.trim();
+        const dob = form.dob.value;
+        const gender = form.gender.value;
+        const email = form.email.value.trim();
+        const phone = form.phone.value.trim();
+        const address = form.address.value.trim();
+        const city = form.city.value.trim();
+        const state = form.state.value.trim();
+        const zip = form.zip.value.trim();
+        const consent = form.consent.checked;
+
+        if (!firstName) {
+          setError("firstName", "Please enter a first name.");
+          valid = false;
+        }
+        if (!lastName) {
+          setError("lastName", "Please enter a last name.");
+          valid = false;
+        }
+        if (!dob) {
+          setError("dob", "Please select your date of birth.");
+          valid = false;
+        }
+        if (!gender) {
+          setError("gender", "Please choose a gender option.");
+          valid = false;
+        }
+        if (!email || !validateEmail(email)) {
+          setError("email", "Please provide a valid email address.");
+          valid = false;
+        }
+        if (!phone || !validatePhone(phone)) {
+          setError("phone", "Please provide a valid phone number.");
+          valid = false;
+        }
+        if (!address) {
+          setError("address", "Please enter your address.");
+          valid = false;
+        }
+        if (!city) {
+          setError("city", "Please enter your city.");
+          valid = false;
+        }
+        if (!state) {
+          setError("state", "Please enter your state.");
+          valid = false;
+        }
+        if (!zip) {
+          setError("zip", "Please enter your postal code.");
+          valid = false;
+        }
+        if (!consent) {
+          setError("consent", "Consent is required to submit registration.");
+          valid = false;
+        }
+
+        if (!valid) {
+          return;
+        }
+
+        summaryText.textContent = `Thank you, ${firstName} ${lastName}. Your registration has been received. A confirmation email will be sent to ${email}, and our team will reach out at ${phone} if additional information is required.`;
+        summaryCard.style.display = "block";
+        form.reset();
+      });
+
+      form.addEventListener("reset", () => {
+        setTimeout(() => {
+          clearErrors();
+          summaryCard.style.display = "none";
+        }, 0);
+      });
+    </script>
+  </body>
+</html>

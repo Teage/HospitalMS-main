@@ -13,6 +13,8 @@ class Appointment(db.Model):
     visit_purpose = db.Column(db.String(255), nullable=False)
     status = db.Column(db.String(50), nullable=False, default='Scheduled')
     priority = db.Column(db.String(50), nullable=False, default='Normal')
+    patient = db.relationship('Patient',backref='appointments' )
+    doctor = db.relationship('Doctor',backref='appointments')
     # notes = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())

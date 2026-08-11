@@ -3,11 +3,12 @@ from extensions import db, login_manager, bcrypt
 from auth.routes import auth
 from appointments.routes import appointments
 from models.user import User
-from dashboard.routes import dashboard
+from dashboard.routes import admin, dashboard
 from patients.routes import patients
 from medicalrecord.routes import medicalrecord
-from doctors.routes import doctorrecord
+# from doctors.routes import doctorrecord
 from prescription.routes import prescription
+from admin.routes import admin
 
 def create_app():
     app = Flask(__name__)
@@ -31,9 +32,11 @@ def create_app():
 
     app.register_blueprint(medicalrecord)
 
-    app.register_blueprint(doctorrecord)
+    # app.register_blueprint(doctorrecord)
     app.register_blueprint(prescription)
     app.register_blueprint(appointments)
+    app.register_blueprint(admin, url_prefix='/admin')
+   
 
     @login_manager.user_loader
     def load_user(user_id):

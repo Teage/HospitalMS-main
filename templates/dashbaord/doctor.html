@@ -110,28 +110,29 @@
                                 </tr>
                             </thead>
                             <tbody id="appointments-table-body">
+                                {% for appointment in appointments %}
                                 <tr>
-                                    <td>AP001</td>
-                                    <td>Ahmed Hassan</td>
-                                    <td>2024-01-20</td>
-                                    <td>10:00 AM</td>
-                                    <td><span style="background-color: #d4edda; padding: 5px 10px; border-radius: 3px; color: #155724;">Confirmed</span></td>
+                                    <td>{{ appointment.appointment_number }}</td>
+                                    <td>{{ appointment.patient.fname }} {{appointment.patient.lname}}</td>
+                                    <td>{{ appointment.appointment_date }}</td>
+                                    <td>{{ appointment.appointment_time }}</td>
                                     <td>
-                                        <button class="btn-edit" onclick="editAppointment('AP001')">Edit</button>
-                                        <button class="btn-delete" onclick="deleteAppointment('AP001')">Cancel</button>
+                                         {% if appointment.status == 'scheduled' %}
+                                            <span style="background-color: #fff3cd; padding: 5px 10px; border-radius: 3px; color: #856404;">Scheduled</span>
+                                        {% elif appointment.status == 'inprogress' %}
+                                            <span style="background-color: #d4edda; padding: 5px 10px; border-radius: 3px; color: #4378f2;">In-progress</span>
+                                        {% elif appointment.status == 'completed' %}
+                                            <span style="background-color: #31a125; padding: 5px 10px; border-radius: 3px; color: #fafafa;">Completed</span>
+                                        {% elif appointment.status == 'cancelled' %}
+                                            <span style="background-color: #f8d7da; padding: 5px 10px; border-radius: 3px; color: #e3042d;">Cancelled</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <button class="btn-edit" onclick="editAppointment('{{ appointment.appointment_number }}')">Edit</button>
+                                        <button class="btn-delete" onclick="deleteAppointment('{{ appointment.appointment_number }}')">Cancel</button>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>AP002</td>
-                                    <td>Fatima Ali</td>
-                                    <td>2024-01-20</td>
-                                    <td>02:00 PM</td>
-                                    <td><span style="background-color: #fff3cd; padding: 5px 10px; border-radius: 3px; color: #856404;">Pending</span></td>
-                                    <td>
-                                        <button class="btn-edit" onclick="editAppointment('AP002')">Edit</button>
-                                        <button class="btn-delete" onclick="deleteAppointment('AP002')">Cancel</button>
-                                    </td>
-                                </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>

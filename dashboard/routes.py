@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template
 from flask_login import login_required
 
+from appointments.service import get_all_appointments_service
 from doctors.services import get_all_doctors_service
 from medicalrecord.services import get_all_medical_record_service
 from models.user import User
@@ -16,7 +17,8 @@ def admin():
     users = User.query.all()
     patients = get_all_patients_service()
     doctors = get_all_doctors_service()
-    return render_template('dashbaord/admin2.html', users=users,patients=patients,doctors=doctors)
+    appointments = get_all_appointments_service()
+    return render_template('dashbaord/admin2.html', users=users,patients=patients,doctors=doctors,appointments=appointments)
 
 @dashboard.route('/doctor')
 @login_required
@@ -24,7 +26,8 @@ def doctor():
     patients = get_all_patients_service() # Fetch all patients from the database
     medicalrecords = get_all_medical_record_service()
     prescriptions = get_all_prescription_record()
-    return render_template('dashbaord/doctor.html', patients=patients, medicalrecords=medicalrecords,prescriptions=prescriptions)
+    appointments = get_all_appointments_service()
+    return render_template('dashbaord/doctor.html', patients=patients, medicalrecords=medicalrecords,prescriptions=prescriptions, appointments=appointments)
 
 @dashboard.route('/receptionist')
 @login_required

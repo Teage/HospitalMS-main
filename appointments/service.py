@@ -17,5 +17,6 @@ def appointment_service(data):
 
     return appointment
 
-
-    
+def get_all_appointments_service():
+    appointments =Appointment.query.all()
+    return appointments

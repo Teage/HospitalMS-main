@@ -36,6 +36,16 @@ def reg_users():
     return redirect(url_for('auth.register_users'))
 
 
+# import sqlite3
+
+# connection = sqlite3.connect('instance/Hms.db')
+# cursor = connection.cursor()
+# cursor.execute("CREATE TABLE IF NOT EXISTS employees (id INTEGER PRIMARY KEY, employee_number TEXT(50) UNIQUE, firstname TEXT(100) NOT NULL, lastname TEXT(100) NOT NULL, gender TEXT(10) NOT NULL, email TEXT(120) UNIQUE NOT NULL, phone TEXT(20) NOT NULL, position TEXT(100) NOT NULL, status TEXT(20) NOT NULL DEFAULT 'active', dob DATE NOT NULL, address TEXT(200) NOT NULL, department_id INTEGER NOT NULL,registered_at DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(department_id) REFERENCES departments(id))")
+
+# connection.commit()
+# connection.close()
+# print("Table was created successfully")
+
 
 # @app.route('/register_user', methods=['GET', 'POST'])
 # def register_user():

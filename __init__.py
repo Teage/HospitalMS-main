@@ -35,7 +35,7 @@ def create_app():
     # app.register_blueprint(doctorrecord)
     app.register_blueprint(prescription)
     app.register_blueprint(appointments)
-    app.register_blueprint(admin, url_prefix='/admin')
+    app.register_blueprint(admin)
    
 
     @login_manager.user_loader

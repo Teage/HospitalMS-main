@@ -287,19 +287,19 @@
                 <div class="card-header">Register New Doctor</div>
                 <form method="post" action="{{ url_for('admin.add_doctor') }}">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label>First Name *</label>
                             <input type="text" id="firstname" name="firstname" placeholder="Enter first name" required>
                         </div>
                         <div class="form-group">
                             <label>Last Name *</label>
                             <input type="text" id="lastname" name="lastname" placeholder="Enter last name" required>
-                        </div>
+                        </div> -->
                         <!-- <div class="form-group">
                             <label>Date of Birth *</label>
                             <input type="date" id="dob" name="dob" required>
                         </div> -->
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label>Gender *</label>
                             <select id="gender" name="gender" required>
                                 <option>Select Gender</option>
@@ -311,19 +311,25 @@
                         <div class="form-group">
                             <label>Phone Number *</label>
                             <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
-                        </div>
-                        <div class="form-group">
+                        </div> -->
+                        <!-- <div class="form-group">
                             <label>Email *</label>
                             <input type="email" id="email" name="email" placeholder="Enter email address" required>
-                        </div>
-                        <div class="form-group">
+                        </div> -->
+                        <!-- <div class="form-group">
                             <label>Address *</label>
                             <input type="text" id="address" name="address" placeholder="Enter address" required>
+                        </div> -->
+
+                        <div class="form-group">
+                            <label>Employee ID *</label>
+                            <input type="text" id="employee_id" name="employee_id" placeholder="Enter employee ID" required>
                         </div>
+                    
 
                          <div class="form-group">
                             <label for="license_number">License Number *</label>
-                            <input type="text" id="license_number" name="license_number" required />
+                            <input type="text" id="license_number" name="license_number" required placeholder="Enter doctor license number"/>
                         </div>
 
                         <div class="form-group">
@@ -498,7 +504,17 @@
             <!-- Staff Section -->
             <section id="staff" class="content-section" style="display: none;">
                 <h2 class="section-title">Manage Staff</h2>
-                <button class="btn btn-edit" style="margin-bottom: 1.5rem;">+ Add New Staff Member</button>
+
+                <!-- Staff Registration Form -->
+                <button class="btn btn-edit load-form-btn" 
+                data-url="{{ url_for('admin.add_employee') }}"
+                data-target="add_staff"
+                style="margin-bottom: 1.5rem;">+ Add New Staff Member</button>
+
+                <!-- Staff form will be displayed here -->
+                <div id="add_staff" name="add_staff">
+                </div>
+
                 <div class="table-container">
                     <table>
                         <thead>
@@ -512,20 +528,29 @@
                             </tr>
                         </thead>
                         <tbody>
+                            <!-- display employees data -->
+                            {% for employee in employees%}
                             <tr>
-                                <td>S001</td>
-                                <td>Mike Johnson</td>
-                                <td>Nurse</td>
-                                <td>Cardiology</td>
-                                <td>mjohnson@hospital.com</td>
+                                <td>{{employee.employee_number}}</td>
+                                <td>{{employee.firstname}} {{employee.lastname}}</td>
+                                <td>{{employee.position}}</td>
+                                <td>{{employee.department.department_name}}</td>
+                                <td>{{employee.email}}</td>
                                 <td>
                                     <div class="action-buttons">
                                         <button class="btn btn-view">View</button>
                                         <button class="btn btn-edit">Edit</button>
                                         <button class="btn btn-delete">Delete</button>
                                     </div>
+
+                                    <div id="modalbox" name="modalbox">
+                                        <div id="content-contianer">
+                                            <div id="modalcontent"></div>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>
@@ -534,24 +559,34 @@
             <!-- Departments Section -->
             <section id="departments" class="content-section" style="display: none;">
                 <h2 class="section-title">Departments</h2>
-                <button class="btn btn-edit" style="margin-bottom: 1.5rem;">+ Add New Department</button>
+                <button class="btn btn-edit" 
+                id="add_dept_btn" 
+                style="margin-bottom: 1.5rem;"
+                data-url="{{ url_for('admin.add_department_form') }}">+ Add New Department</button>
+                <!-- department form will be displayed here -->
+                <div id="add_dept">
+                </div>
+
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>Department ID</th>
+                                <th>Department Number</th>
                                 <th>Name</th>
                                 <th>Head</th>
-                                <th>Contact</th>
+                                <!-- <th>Contact</th> -->
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
+                            {% for department in departments %}
                             <tr>
-                                <td>DEPT001</td>
-                                <td>Cardiology</td>
-                                <td>Dr. John Smith</td>
-                                <td>cardio@hospital.com</td>
+                                <td>{{ department.id }}</td>
+                                <td>{{ department.department_number }}</td>
+                                <td>{{ department.department_name }}</td>
+                                <td>{{ department.head_of_department }}</td>
+                                <!-- <td>{{ department.contact }}</td> -->
                                 <td>
                                     <div class="action-buttons">
                                         <button class="btn btn-view">View</button>
@@ -559,6 +594,7 @@
                                     </div>
                                 </td>
                             </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>
@@ -627,5 +663,6 @@
         // }
     </script>
   <script src="{{ url_for('static', filename='js/modaldialog.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/global.js') }}"></script>
 </body>
 </html>
